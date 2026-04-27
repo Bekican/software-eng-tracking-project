@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard - {{ branch.branch_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Branch Dashboard: <span class="text-primary">{{ branch.branch_name }}</span></h2>
+    <p class="text-muted">{{ branch.address }}</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 fw-bold">Manage Shipments</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Tracking</th>
+                        <th>Status</th>
+                        <th>Receiver</th>
+                        <th>Assign Courier</th>
+                        <th>Update Status</th>
+                        <th class="pe-4 text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in shipments %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ s.tracking_number }}</div>
+                            <small class="text-muted">{{ s.created_at.strftime('%m-%d %H:%M') }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">{{ s.status }}</span>
+                        </td>
+                        <td>
+                            <div class="small fw-bold">{{ s.receiver_name }}</div>
+                            <div class="text-muted extra-small">{{ s.receiver_address[:30] }}...</div>
+                        </td>
+                        <form action="{{ url_for('staff.update_status', id=s.id) }}" method="POST">
+                        <td>
+                            <select name="courier_id" class="form-select form-select-sm">
+                                <option value="">None</option>
+                                {% for c in couriers %}
+                                <option value="{{ c.id }}" {% if s.courier_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td>
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="Created" {% if s.status == 'Created' %}selected{% endif %}>Created</option>
+                                <option value="Accepted at Branch" {% if s.status == 'Accepted at Branch' %}selected{% endif %}>Accepted at Branch</option>
+                                <option value="In Transit" {% if s.status == 'In Transit' %}selected{% endif %}>In Transit</option>
+                                <option value="Out for Delivery" {% if s.status == 'Out for Delivery' %}selected{% endif %}>Out for Delivery</option>
+                                <option value="Delivered" {% if s.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                                <option value="Delayed" {% if s.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                                <option value="Cancelled" {% if s.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                        </td>
+                        <td class="pe-4 text-end">
+                            <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                        </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Login - CargoTrack{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4 shadow animate-fade">
+            <h2 class="text-center fw-bold mb-4">Welcome Back</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <p class="text-muted small">Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+            </div>
+        </div>
+        
+        <div class="mt-4 p-3 bg-white rounded border small text-muted">
+            <h6 class="fw-bold mb-2">Sample Logins for Testing:</h6>
+            <ul class="mb-0">
+                <li><strong>Admin:</strong> admin@cargo.com / admin123</li>
+                <li><strong>Staff:</strong> staff@cargo.com / staff123</li>
+                <li><strong>Courier:</strong> courier@cargo.com / courier123</li>
+                <li><strong>Customer:</strong> customer@cargo.com / customer123</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

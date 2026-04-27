@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Track Shipment - CargoTrack{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4 shadow mb-4">
+            <h2 class="fw-bold mb-4 text-center">Track Your Package</h2>
+            <form method="POST">
+                <div class="input-group mb-3">
+                    <input type="text" name="tracking_number" class="form-control form-control-lg" placeholder="Enter Tracking Number" value="{{ shipment.tracking_number if shipment else '' }}" required>
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+
+        {% if shipment %}
+        <div class="card shadow animate-fade">
+            <div class="card-header bg-white border-bottom py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 fw-bold">Tracking Details: {{ shipment.tracking_number }}</h4>
+                    <span class="badge rounded-pill bg-primary p-2 px-3">{{ shipment.status }}</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted text-uppercase small fw-bold">Sender</h6>
+                        <p class="mb-0 fw-bold">{{ shipment.sender_name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted text-uppercase small fw-bold">Receiver</h6>
+                        <p class="mb-0 fw-bold">{{ shipment.receiver_name }}</p>
+                        <p class="text-muted small mb-0">{{ shipment.receiver_address }}</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="fw-bold mb-4">Shipment History</h5>
+                <div class="timeline">
+                    {% for log in logs %}
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0 text-primary me-3">
+                            <i class="bi bi-check-circle-fill h4"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">{{ log.status }}</div>
+                            <div class="text-muted small">{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                            {% if log.description %}
+                                <div class="mt-1 small">{{ log.description }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+{% endblock %}

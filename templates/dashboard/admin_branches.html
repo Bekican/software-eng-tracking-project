@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Branches - CargoTrack{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm mb-4">
+            <h4 class="fw-bold mb-3">Add New Branch</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Branch Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Central Branch" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="3" placeholder="Branch address" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add Branch</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold">Active Branches</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Name</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in branches %}
+                            <tr>
+                                <td class="ps-4 text-muted">#{{ b.id }}</td>
+                                <td class="fw-bold">{{ b.branch_name }}</td>
+                                <td>{{ b.address }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted">No branches added yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

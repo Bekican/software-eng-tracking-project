@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}My Shipments - CargoTrack{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">My Shipments</h2>
+    <a href="{{ url_for('customer.create_shipment') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-2"></i>New Shipment
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Tracking Number</th>
+                        <th>Receiver</th>
+                        <th>Weight</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shipment in shipments %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-primary">{{ shipment.tracking_number }}</td>
+                        <td>{{ shipment.receiver_name }}</td>
+                        <td>{{ shipment.weight }} kg</td>
+                        <td>${{ "%.2f"|format(shipment.fee) }}</td>
+                        <td>
+                            <span class="badge rounded-pill 
+                                {% if shipment.status == 'Delivered' %}bg-success
+                                {% elif shipment.status == 'Cancelled' %}bg-danger
+                                {% else %}bg-info{% endif %}">
+                                {{ shipment.status }}
+                            </span>
+                        </td>
+                        <td>{{ shipment.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="text-end pe-4">
+                            <form action="{{ url_for('customer.track') }}" method="POST" class="d-inline">
+                                <input type="hidden" name="tracking_number" value="{{ shipment.tracking_number }}">
+                                <button type="submit" class="btn btn-outline-primary btn-sm">Track</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">No shipments found. Start by creating one!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

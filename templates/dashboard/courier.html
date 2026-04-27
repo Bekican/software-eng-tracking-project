@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Courier Dashboard - CargoTrack{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">Courier Dashboard</h2>
+    <p class="text-muted">Assigned deliveries for <span class="fw-bold text-dark">{{ current_user.name }}</span></p>
+</div>
+
+<div class="row">
+    {% for s in shipments %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0">{{ s.tracking_number }}</h5>
+                    <span class="badge bg-primary">{{ s.status }}</span>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-muted small text-uppercase mb-1">Delivery Address</h6>
+                    <p class="fw-bold mb-1">{{ s.receiver_name }}</p>
+                    <p class="small mb-1">{{ s.receiver_address }}</p>
+                    <p class="small text-primary"><i class="bi bi-telephone me-1"></i> {{ s.receiver_phone }}</p>
+                </div>
+
+                <hr>
+
+                <form action="{{ url_for('courier.update_delivery', id=s.id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Update Status</label>
+                        <select name="status" class="form-select form-select-sm mb-2">
+                            <option value="Out for Delivery" {% if s.status == 'Out for Delivery' %}selected{% endif %}>Out for Delivery</option>
+                            <option value="Delivered" {% if s.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                            <option value="Delayed" {% if s.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                            <option value="Cancelled" {% if s.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                        <input type="text" name="description" class="form-control form-control-sm" placeholder="Add a note (e.g. Wrong address, Delivered to neighbor)">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Update Shipment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5">
+        <div class="text-muted">No shipments assigned to you yet.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+{% endblock %}
